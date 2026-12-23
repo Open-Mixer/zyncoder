@@ -1909,6 +1909,11 @@ int zmip_send_midi_event(uint8_t iz, uint8_t *event_buffer, int event_size) {
 		fprintf(stderr, "ZynMidiRouter: Bad input port index (%d).\n", iz);
 		return 0;
 	}
+	if (!zmips[iz].rbuffer) {
+		// Only an input created with FLAG_ZMIP_DIRECTIN takes direct sends. A device input has no ring buffer.
+		fprintf(stderr, "ZynMidiRouter: Input port %d takes no direct send.\n", iz);
+		return 0;
+	}
 	return write_rb_midi_event(zmips[iz].rbuffer, event_buffer, event_size);
 }
 

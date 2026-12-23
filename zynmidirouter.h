@@ -424,6 +424,7 @@ void jack_connect_cb(jack_port_id_t a, jack_port_id_t b, int connect, void *arg)
 int write_rb_midi_event(jack_ringbuffer_t *rb, uint8_t *event_buffer, int event_size);
 
 // ZMIP Direct Send Functions
+// Precondition: iz is an input created with FLAG_ZMIP_DIRECTIN. Any other index is refused with a message and 0.
 int zmip_send_midi_event(uint8_t iz, uint8_t *event_buffer, int event_size);
 int zmip_send_note_off(uint8_t iz, uint8_t chan, uint8_t note, uint8_t vel);
 int zmip_send_note_on(uint8_t iz, uint8_t chan, uint8_t note, uint8_t vel);
